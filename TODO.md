@@ -1,5 +1,10 @@
 # Autonomous Content Service - TODO
 
+> **⚠️ Status reality check (2026-11-28):** A critical review found that most components marked ✅ below are scaffolding: stubs, placeholder returns, simulated outcomes, or SQL against tables that don't exist. The schema doesn't match the code, no service starts under the shipped compose files, there is no auth, payment and treasury endpoints fake success, and two of the three Go packages with tests fail. Treat the checkmarks below as "prototype written", not "working". See [`docs/audit/CriticalReview_2026-11.md`](docs/audit/CriticalReview_2026-11.md) for findings and the recommended plan (modular monolith → core domain re-model → one vertical slice: order → LLM → review → delivery → Stripe).
+>
+> - [x] Critical review of the whole codebase written up
+> - [ ] Phase 0: reset TODO statuses, remove fake-success handlers and default secrets, fix failing tests
+
 ## Phase 1: Foundation ✅
 - [x] 1.1: Core Domain Model Design
 - [x] 1.2: Data Schema Design
