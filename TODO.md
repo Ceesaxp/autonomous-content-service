@@ -1,5 +1,22 @@
 # Autonomous Content Service - TODO
 
+> **⚠️ Status note (review of `25032e7`, 2026-11-28):** Most items marked ✅ below are prototypes, not working components. Treat the checkmarks as "code written", not "works end to end". Details: [architecture review](docs/audit/ArchitectureReview.md) (priorities and delivery sequence) and [defect inventory](docs/audit/DefectInventory_2026-11.md) (individual defects tagged reachable or latent).
+>
+> **Startup blockers** (from static inspection of Dockerfiles and Compose; no container was started):
+> - Simple/standard image builds the `go run` launcher. The runtime image lacks the Go toolchain and service source that the launcher needs.
+> - Microservices stack: Compose sets `DATABASE_URL`/`REDIS_URL`, which nothing reads, and omits the required `JWT_SECRET`/`LLM_API_KEY`; builders use Go 1.21 against a 1.23.8 module.
+> - Schema: no-op migrator, unresolved `\i` includes, MySQL-style `INDEX` in `legal_schema.sql`, repository SQL that doesn't match the DDL.
+>
+> **Verified by running:**
+> - `go build` and `go vet` pass.
+> - Both Go packages that have tests fail (`content_creation`, `pkg/events`).
+> - Hardhat: 18 tests pass, 6 fail; local deployment fails on the missing `initialize`.
+>
+> **Security:** only `content-service` mounts auth, and it accepts default secrets. All other services are unauthenticated. The payment, refund and treasury endpoints return fabricated success.
+>
+> - [x] Architecture review and defect inventory written up
+> - [ ] Next: one authenticated, tenant-scoped content draft-to-approval workflow (see the review's delivery sequence and "First patch")
+
 ## Phase 1: Foundation ✅
 - [x] 1.1: Core Domain Model Design
 - [x] 1.2: Data Schema Design

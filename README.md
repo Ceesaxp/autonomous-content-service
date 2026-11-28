@@ -8,7 +8,7 @@ The Autonomous Content Creation Service is a digital-native business that functi
 
 ## Project Structure
 
-- `/docs` - Project documentation
+- `/docs` - Project documentation and the [architecture and design review](docs/audit/ArchitectureReview.md)
 - `/implementation` - Implementation plans and prompts
 - `/src` - Source code for all system components
 - `/tests` - Test suite for system validation
