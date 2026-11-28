@@ -1,9 +1,21 @@
 # Autonomous Content Service - TODO
 
-> **⚠️ Status reality check (2026-11-28):** A critical review found that most components marked ✅ below are scaffolding: stubs, placeholder returns, simulated outcomes, or SQL against tables that don't exist. The schema doesn't match the code, no service starts under the shipped compose files, there is no auth, payment and treasury endpoints fake success, and two of the three Go packages with tests fail. Treat the checkmarks below as "prototype written", not "working". See [`docs/audit/CriticalReview_2026-11.md`](docs/audit/CriticalReview_2026-11.md) for findings and the recommended plan (modular monolith → core domain re-model → one vertical slice: order → LLM → review → delivery → Stripe).
+> **⚠️ Status note (review of `25032e7`, 2026-11-28):** Most items marked ✅ below are prototypes, not working components. Treat the checkmarks as "code written", not "works end to end". Details: [architecture review](docs/audit/ArchitectureReview.md) (priorities and delivery sequence) and [defect inventory](docs/audit/DefectInventory_2026-11.md) (individual defects tagged reachable or latent).
 >
-> - [x] Critical review of the whole codebase written up
-> - [ ] Phase 0: reset TODO statuses, remove fake-success handlers and default secrets, fix failing tests
+> **Startup blockers** (from static inspection of Dockerfiles and Compose; no container was started):
+> - Simple/standard image: builds the `go run` launcher into an Alpine image with no Go toolchain; its `wget` healthcheck isn't installed.
+> - Microservices stack: Compose sets `DATABASE_URL`/`REDIS_URL`, which nothing reads, and omits the required `JWT_SECRET`/`LLM_API_KEY`; builders use Go 1.21 against a 1.23.8 module.
+> - Schema: no-op migrator, unresolved `\i` includes, MySQL-style `INDEX` in `legal_schema.sql`, repository SQL that doesn't match the DDL.
+>
+> **Verified by running:**
+> - `go build` and `go vet` pass.
+> - Both Go packages that have tests fail (`content_creation`, `pkg/events`).
+> - Hardhat: 18 tests pass, 6 fail; local deployment fails on the missing `initialize`.
+>
+> **Security:** only `content-service` mounts auth, and it accepts default secrets. All other services are unauthenticated. The payment, refund and treasury endpoints return fabricated success.
+>
+> - [x] Architecture review and defect inventory written up
+> - [ ] Next: one authenticated, tenant-scoped content draft-to-approval workflow (see the review's delivery sequence and "First patch")
 
 ## Phase 1: Foundation ✅
 - [x] 1.1: Core Domain Model Design
