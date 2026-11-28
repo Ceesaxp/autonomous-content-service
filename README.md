@@ -15,6 +15,10 @@ The Autonomous Content Creation Service is a digital-native business that functi
 - `/contracts` - Smart contracts treasury system
 - `/web` - Web front-end for client onboarding and project managemewnt
 
+## Design review
+
+An architecture and design review of the current tree, including what to keep and a recommended sequence, is in [docs/ArchitectureReview.md](docs/ArchitectureReview.md).
+
 ## Implementation Phases
 
 1. Foundation Architecture
